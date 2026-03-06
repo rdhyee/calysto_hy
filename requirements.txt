@@ -1,5 +1,3 @@
 metakernel
-hy
+hy>=1.0.0
 toolz
-git+https://github.com/Calysto/calysto_hy.git
-git+https://github.com/ekaschalk/jedhy.git
