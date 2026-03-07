@@ -1,10 +1,6 @@
 '''
 A Hy Lang kernel for Jupyter based on MetaKernel.
 '''
-from __future__ import print_function
-
-import __future__  # NOQA
-
 import ast
 import io
 import sys
@@ -15,7 +11,10 @@ import hy.core
 import hy.macros
 import hy.reader
 
-from hy.version import __version__ as hy_version
+try:
+    from hy.version import __version__ as hy_version
+except ImportError:
+    from hy import __version__ as hy_version
 from hy.compiler import hy_compile, HyASTCompiler
 from metakernel import MetaKernel
 
@@ -51,9 +50,14 @@ def create_fallback_completer(env, module):
             try:
                 names |= set(env)
                 names |= set(dir(module))
-                names |= set(hy.core.macros.__macros__) # type: ignore
-                names |= set(hy.core.result_macros.__macros__) # type: ignore
-            except:
+                # Hy 1.0+ stores macros in module._hy_macros
+                if hasattr(module, '_hy_macros'):
+                    names |= set(module._hy_macros)
+                else:
+                    # Hy < 1.0 used hy.core.macros.__macros__
+                    names |= set(hy.core.macros.__macros__)  # type: ignore
+                    names |= set(hy.core.result_macros.__macros__)  # type: ignore
+            except Exception:
                 pass
 
             return [

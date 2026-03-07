@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calysto_hy"
+version = "0.3.0"
+description = "A Hy kernel for Jupyter based on MetaKernel"
+readme = "README.md"
+license = "BSD-3-Clause"
+requires-python = ">=3.8"
+authors = [
+    { name = "Douglas Blank", email = "doug.blank@gmail.com" },
+]
+classifiers = [
+    "Framework :: IPython",
+    "Framework :: Jupyter",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Lisp",
+    "Topic :: System :: Shells",
+]
+dependencies = [
+    "metakernel",
+    "hy>=1.0.0",
+    "toolz",
+]
+
+[project.urls]
+Homepage = "https://github.com/Calysto/calysto_hy"
+Repository = "https://github.com/rdhyee/calysto_hy"
+
+[tool.setuptools.packages.find]
+include = ["calysto_hy", "calysto_hy.*"]
+
+[tool.setuptools.package-data]
+calysto_hy = ["images/*.png", "modules/*.ss"]
